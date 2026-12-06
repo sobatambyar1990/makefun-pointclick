@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light of Gull Rock</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0c0f16; overflow: hidden; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #f2e9d0; }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  #stage { position: relative; width: 1280px; height: 800px; transform-origin: center center; }
+  #game { display: block; width: 1280px; height: 800px; border-radius: 6px; }
+  .overlay { position: absolute; z-index: 5; }
+  #objective {
+    top: 14px; left: 16px; max-width: 560px;
+    font-size: 17px; font-style: italic; color: #ffe9b0;
+    text-shadow: 0 1px 3px #000; background: rgba(10, 14, 22, 0.55);
+    padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(242, 193, 78, 0.35);
+  }
+  #timer {
+    top: 14px; right: 16px; font-size: 20px; font-weight: bold; letter-spacing: 1px;
+    color: #ffe9b0; text-shadow: 0 1px 3px #000; background: rgba(10, 14, 22, 0.55);
+    padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(242, 193, 78, 0.35);
+  }
+  #timer.urgent { color: #ff8a6a; border-color: rgba(255, 138, 106, 0.7); }
+  #mute {
+    top: 62px; right: 16px; font-size: 13px; cursor: pointer;
+    color: #d8cfae; background: rgba(10, 14, 22, 0.55); border: 1px solid rgba(216, 207, 174, 0.4);
+    padding: 6px 10px; border-radius: 6px; font-family: inherit;
+  }
+  #mute:hover { color: #fff; }
+  #inventory {
+    left: 16px; bottom: 16px; display: flex; gap: 8px; align-items: flex-end;
+    min-height: 64px;
+  }
+  .inv-slot {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: rgba(10, 14, 22, 0.7); border: 1px solid rgba(242, 193, 78, 0.5);
+    border-radius: 6px; padding: 5px 6px 3px; cursor: pointer; min-width: 64px;
+  }
+  .inv-slot.selected { border-color: #ffd98a; box-shadow: 0 0 10px rgba(255, 217, 138, 0.7); }
+  .inv-slot span { font-size: 11px; color: #ffe9b0; }
+  .inv-slot canvas { width: 48px; height: 48px; }
+  .inv-empty { font-size: 13px; font-style: italic; color: #b8ad8c; padding: 8px; }
+  #dialogue {
+    left: 50%; transform: translateX(-50%); bottom: 16px; width: 640px; max-width: 62%;
+    display: none; font-size: 18px; line-height: 1.45; color: #f7efdb;
+    background: rgba(12, 14, 22, 0.88); border: 1px solid rgba(242, 193, 78, 0.55);
+    border-radius: 8px; padding: 14px 18px; cursor: pointer; z-index: 6;
+  }
+  #tooltip {
+    display: none; font-size: 14px; font-style: italic; color: #ffe9b0;
+    background: rgba(10, 14, 22, 0.85); border: 1px solid rgba(242, 193, 78, 0.6);
+    padding: 4px 10px; border-radius: 5px; pointer-events: none; z-index: 7; white-space: nowrap;
+  }
+  .banner {
+    display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 560px; text-align: center; padding: 30px 34px; border-radius: 12px; z-index: 8;
+    background: rgba(10, 14, 22, 0.92); border: 2px solid #f2c14e;
+  }
+  .banner.lose { border-color: #c05a3a; }
+  .banner h1 { font-size: 34px; margin-bottom: 12px; color: #ffd98a; }
+  .banner.lose h1 { color: #ff9a7a; }
+  .banner p { font-size: 17px; line-height: 1.5; margin-bottom: 20px; }
+  .banner button {
+    font-family: inherit; font-size: 16px; cursor: pointer;
+    background: #f2c14e; color: #10141f; border: none; border-radius: 6px; padding: 10px 22px;
+  }
+  .banner button:hover { background: #ffd98a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <div id="objective" class="overlay"></div>
+    <div id="timer" class="overlay"></div>
+    <button id="mute" class="overlay">Sound: on (M)</button>
+    <div id="inventory" class="overlay"></div>
+    <div id="dialogue" class="overlay"></div>
+    <div id="tooltip" class="overlay"></div>
+    <div id="banner" class="banner overlay">
+      <h1 id="banner-title"></h1>
+      <p id="banner-text"></p>
+      <button id="restart-btn">Play again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
